@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пазл + Поле Чудес</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Пазл + «Поле Чудес» — Имя и фамилия</h1>
+
+<div class="layout">
+  <div class="left">
+    <div class="board" id="board">
+      <img id="personImg" src="" alt="Фото участника">
+      <div class="tiles" id="tiles"></div>
+    </div>
+
+    <div class="tiles-ctrl">
+      <label class="small">Сетка:
+        <select id="colsSelect">
+          <option value="3">3×3</option>
+          <option value="4">4×4</option>
+          <option value="5">5×5</option>
+          <option value="6" selected>6×6</option>
+        </select>
+      </label>
+
+      <button id="shuffleBtn" class="ghost">Новая личность</button>
+      <button id="revealAllBtn" class="ghost">Показать всё</button>
+      <button id="hintBtn">Подсказка (открыть 2 плитки)</button>
+    </div>
+
+    <div class="meta">Открыто плиток: <span id="opened">0</span>/<span id="total">0</span> · Время: <span id="time">00:00</span></div>
+  </div>
+
+  <div class="right">
+    <div class="controls">
+      <div>
+        <div class="meta">Поле (Имя + Фамилия):</div>
+        <div id="wordArea" class="word" aria-live="polite"></div>
+      </div>
+
+      <div>
+        <div class="row">
+          <input id="letterInput" type="text" inputmode="text" maxlength="1" placeholder="Введите букву" />
+          <button id="guessBtn">Угадать букву</button>
+          <button id="solveBtn" class="ghost">Ввести ответ целиком</button>
+        </div>
+        <div class="small">Поддерживаются пробелы и кириллица/латиница. Нажмите Enter для быстрой отправки.</div>
+      </div>
+
+      <div class="row status">
+        <div class="small">Ошибки: <strong id="mistakes">0</strong> / <span id="maxMistakes">7</span></div>
+        <div class="small">Угадано букв: <strong id="guessedCount">0</strong></div>
+      </div>
+
+      <div class="row">
+        <div class="small">Загрузить свою фоновую музыку (mp3/ogg):</div>
+      </div>
+      <div class="row">
+        <input id="musicFile" type="file" accept="audio/*"/>
+        <button id="musicToggle" class="ghost">Включить музыку</button>
+      </div>
+
+      <div class="row">
+        <div class="small">Звуки эффектов: встроен (коррект/ошибка/победа)</div>
+      </div>
+
+      <div class="row">
+        <div class="small">Результат: <strong id="result">—</strong></div>
+      </div>
+
+      <hr/>
+
+      <div class="small">Список участников можно менять в массиве <code>persons</code> прямо в коде. Для офлайн-режима укажите локальный путь к картинкам.</div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
